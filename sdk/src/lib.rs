@@ -2,7 +2,7 @@ mod terrain;
 pub mod runtime;
 
 use mod_api::*;
-use serde_json::{Number, Value};
+use ::serde_json::{self, Number, Value};
 use std::io::Write;
 use std::path::Path;
 
