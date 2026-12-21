@@ -9,86 +9,32 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "71156c86c351fa42a77f616c8422412eaaae0760"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
-
-[[native.module]]
-id = "decoration"
-file = "crates/horizon-world/src/worldgen/native_terrain.rs"
-name = "tectonic_decoration"
-source = "src/mixins/decoration.rs"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.mixin]]
-id = "worldgen-registries"
-kind = "HEAD"
-target = "horizon_world::worldgen::native_terrain::registry_defaults"
-helper = "src/mixins/registries.rs"
-bindings = [
-    { name = "overrides", ty = "&WorldgenOverrides", value = "_overrides" },
-    { name = "bundle", ty = "&str", value = "_bundle" },
-    { name = "base", ty = "&mut BTreeMap<String, String>", value = "&mut *_base" },
-]
-
-[[native.mixin]]
-id = "parameter-seeds"
+id = "terrain-overrides"
 kind = "HEAD"
 cancellable = true
-target = "horizon_core::random::hash::seed_from_hash"
-helper = "src/mixins/seeds.rs"
+target = "horizon_client_lib::vanillagen::shared_data_with"
+priority = 1100
+helper = "src/mixins/registries.rs"
 bindings = [
-    { name = "name", ty = "&str", value = "name" },
+    { name = "registry", ty = "&'static BlockRegistry", value = "registry" },
+    { name = "dir", ty = "&Path", value = "dir" },
+    { name = "overrides", ty = "&WorldgenOverrides", value = "overrides" },
 ]
 
 [[native.mixin]]
 id = "snow-height"
 kind = "RETURN"
-target = "horizon_world::worldgen::native_terrain::temperature_start"
+target = "horizon_world::worldgen::snow_line::height_cooling_start"
 helper = "src/mixins/snow.rs"
-bindings = [
-    { name = "value", ty = "i32", value = "$value" },
-]
+bindings = [{ name = "value", ty = "i32", value = "$value" }]
 
 [[native.mixin]]
 id = "monument-depth"
 kind = "RETURN"
-target = "horizon_world::worldgen::native_terrain::structure_start_y"
+target = "horizon_world::worldgen::structure::monument_floor::monument_floor_y"
 helper = "src/mixins/monuments.rs"
-bindings = [
-    { name = "value", ty = "i32", value = "$value" },
-    { name = "y", ty = "i32", value = "y" },
-    { name = "width", ty = "i32", value = "_width" },
-    { name = "height", ty = "i32", value = "_height" },
-    { name = "depth", ty = "i32", value = "_depth" },
-]
-
-[[native.mixin]]
-id = "increased-build-height"
-kind = "HEAD"
-cancellable = true
-target = "horizon_world::worldgen::native_terrain::level_height"
-helper = "src/mixins/height.rs"
-bindings = [
-    { name = "overrides", ty = "&WorldgenOverrides", value = "_overrides" },
-    { name = "level", ty = "&str", value = "_level" },
-]
-
-[[native.mixin]]
-id = "river-decoration"
-kind = "HEAD"
-cancellable = true
-target = "horizon_world::worldgen::native_terrain::decorate"
-helper = "src/mixins/river_features.rs"
-bindings = [
-    { name = "data", ty = "&Arc<GeneratorData>", value = "_data" },
-    { name = "seed", ty = "i64", value = "_seed" },
-    { name = "region", ty = "&mut [ProtoChunk; 9]", value = "&mut *_region" },
-]
-
-[[native.mixin]]
-id = "activate-world"
-kind = "HEAD"
-target = "horizon_client_lib::vanillagen::shared_data_with"
-helper = "src/mixins/activate.rs"
-bindings = [
-    { name = "overrides", ty = "&WorldgenOverrides", value = "overrides" },
-]
+bindings = [{ name = "value", ty = "i32", value = "$value" }]
